@@ -1,0 +1,47 @@
+name: 'Copilot Credits Report'
+description: 'Generate AI Credits consumption reports for your GitHub Copilot org'
+author: 'jrubiosainz'
+
+inputs:
+  github-token:
+    description: 'PAT with manage_billing:copilot and read:org scopes'
+    required: true
+  org:
+    description: 'GitHub organization name'
+    required: true
+  budget-monthly:
+    description: 'Monthly credits budget threshold'
+    required: false
+    default: '0'
+  alert-threshold:
+    description: 'Percentage of budget that triggers alert'
+    required: false
+    default: '80'
+  slack-webhook:
+    description: 'Slack webhook URL for alerts'
+    required: false
+  issue-repo:
+    description: 'Repository for weekly summary issues (org/repo)'
+    required: false
+  lookback-days:
+    description: 'Days of usage history to analyze'
+    required: false
+    default: '7'
+
+outputs:
+  total-credits:
+    description: 'Total credits consumed in lookback period'
+  projected-monthly:
+    description: 'Projected monthly spend at current burn rate'
+  top-feature:
+    description: 'Feature consuming most credits'
+  report-md:
+    description: 'Full markdown report'
+
+runs:
+  using: 'node20'
+  main: 'src/index.js'
+
+branding:
+  icon: 'bar-chart-2'
+  color: 'blue'

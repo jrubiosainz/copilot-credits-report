@@ -1,0 +1,21 @@
+name: Copilot Credits Report
+on:
+  schedule:
+    - cron: '0 8 * * 1-5'
+  workflow_dispatch:
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        id: report
+        with:
+          github-token: ${{ secrets.ORG_ADMIN_TOKEN }}
+          org: ${{ vars.GITHUB_ORG }}
+          budget-monthly: '10000'
+          alert-threshold: '80'
+          slack-webhook: ${{ secrets.SLACK_WEBHOOK }}
+      - name: Print report
+        run: echo "${{ steps.report.outputs.report-md }}"
